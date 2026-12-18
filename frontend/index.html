@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كتاب | KETAB — تحليل مشاعر مراجعات الكتب العربية</title>
+  <meta name="description" content="حلّل مراجعات الكتب العربية باستخدام نموذج LSTM مدرَّب على مجموعة LABR، وتعرّف على الانطباع وراء كل مراجعة.">
+  <meta name="theme-color" content="#5B1F2B">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Shared SVG symbol: open book with a bookmark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 40">
+    <path d="M20 11c-4.2-3-10.5-3.2-15.5-2v22c5-1.2 11.3-1 15.5 2 4.2-3 10.5-3.2 15.5-2V9c-5-1.2-11.3-1-15.5 2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M20 11v22" stroke="currentColor" stroke-width="2.2"/>
+    <path d="M27.500 9.500v10l2.800-2.200 2.800 2.200v-11z" fill="#B89A68"/>
+  </symbol>
+</svg>
+
+<!-- ============ Navigation ============ -->
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a class="brand" href="#home" aria-label="كتاب KETAB — الصفحة الرئيسية">
+      <svg class="brand-logo" aria-hidden="true"><use href="#logo"/></svg>
+      <span class="brand-ar">كتاب</span>
+      <span class="brand-sep" aria-hidden="true">|</span>
+      <span class="brand-en">KETAB</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks" aria-label="التنقل الرئيسي">
+      <a href="#home" data-section="home">الرئيسية</a>
+      <a href="#analyze" data-section="analyze">تحليل المشاعر</a>
+      <a href="#about" data-section="about">عن النموذج</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="eyebrow-line"></span>تحليل المراجعات الأدبية</p>
+        <h1>اكتشف مشاعر القرّاء تجاه الكتب</h1>
+        <p class="hero-sub">حلّل مراجعات الكتب العربية باستخدام الذكاء الاصطناعي وتعرّف على الانطباع الحقيقي وراء كل مراجعة.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#analyze">ابدأ التحليل</a>
+          <a class="btn-link" href="#about">تعرّف على النموذج <span aria-hidden="true">←</span></a>
+        </div>
+        <ul class="hero-facts">
+          <li><span class="dot"></span>نموذج LSTM مدرَّب على مراجعات LABR</li>
+          <li><span class="dot"></span>يعمل محليًا على جهازك دون اتصال</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 440">
+          <path d="M30 420V190a150 150 0 0 1 300 0v230z" fill="#4A1823" stroke="#B89A68" stroke-width="1.5"/>
+          <path d="M47 420V192a133 133 0 0 1 266 0v228z" fill="none" stroke="#B89A68" stroke-opacity=".35"/>
+          <g fill="#B89A68">
+            <path d="M180 92l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
+            <path d="M118 148l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".7"/>
+            <path d="M246 134l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".7"/>
+          </g>
+          <g>
+            <rect x="62" y="248" width="30" height="150" rx="2" fill="#F5EBDD"/>
+            <rect x="62" y="268" width="30" height="4" fill="#B89A68"/><rect x="62" y="370" width="30" height="4" fill="#B89A68"/>
+            <rect x="94" y="278" width="26" height="120" rx="2" fill="#783B46"/>
+            <rect x="94" y="296" width="26" height="3" fill="#F5EBDD" opacity=".7"/><rect x="94" y="372" width="26" height="3" fill="#F5EBDD" opacity=".7"/>
+            <rect x="122" y="228" width="34" height="170" rx="2" fill="#B89A68"/>
+            <rect x="122" y="252" width="34" height="4" fill="#3D111B"/><rect x="122" y="262" width="34" height="2" fill="#3D111B"/>
+            <rect x="158" y="262" width="28" height="136" rx="2" fill="#E8D9C5"/>
+            <rect x="158" y="282" width="28" height="4" fill="#783B46"/><rect x="158" y="372" width="28" height="4" fill="#783B46"/>
+            <g transform="rotate(-11 214 398)">
+              <rect x="188" y="252" width="28" height="146" rx="2" fill="#8A4553"/>
+              <rect x="188" y="274" width="28" height="3" fill="#F5EBDD" opacity=".75"/><rect x="188" y="372" width="28" height="3" fill="#F5EBDD" opacity=".75"/>
+            </g>
+          </g>
+          <g>
+            <rect x="228" y="368" width="94" height="30" rx="2" fill="#F5EBDD"/>
+            <rect x="228" y="374" width="94" height="2" fill="#B89A68"/><rect x="228" y="390" width="94" height="2" fill="#B89A68"/>
+            <rect x="236" y="338" width="80" height="30" rx="2" fill="#783B46"/>
+            <rect x="236" y="344" width="80" height="2" fill="#B89A68"/><rect x="236" y="360" width="80" height="2" fill="#B89A68"/>
+            <rect x="232" y="310" width="88" height="28" rx="2" fill="#B89A68"/>
+            <rect x="232" y="316" width="88" height="2" fill="#3D111B" opacity=".6"/><rect x="232" y="330" width="88" height="2" fill="#3D111B" opacity=".6"/>
+            <path d="M296 310v26l5-4 5 4v-26z" fill="#5B1F2B"/>
+          </g>
+          <rect x="30" y="398" width="300" height="9" fill="#B89A68"/>
+          <rect x="30" y="407" width="300" height="13" fill="#3D111B"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Sentiment Analysis ============ -->
+  <section class="analyze" id="analyze">
+    <div class="container">
+      <header class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2>تحليل المشاعر</h2>
+        <p>اكتب مراجعة كتاب بالعربية ودع النموذج يقدّر انطباعها.</p>
+      </header>
+
+      <div class="panel">
+        <div class="panel-top">
+          <label for="reviewInput" class="panel-label">مراجعة الكتاب</label>
+          <div class="samples">
+            <span>جرّب مثالًا:</span>
+            <button type="button" class="chip" data-sample="الرواية ممتعة جدا واسلوب الكاتب جميل وشدتني احداثها من اول صفحة حتى النهاية">مثال 1</button>
+            <button type="button" class="chip" data-sample="كتاب ممل ومضيعة للوقت والحبكة ضعيفة ولا انصح احدا بقراءته">مثال 2</button>
+          </div>
+        </div>
+
+        <textarea id="reviewInput" dir="rtl" lang="ar" maxlength="5000" rows="5"
+                  placeholder="اكتب مراجعة الكتاب هنا..." aria-describedby="counterRow"></textarea>
+
+        <div class="counter-row" id="counterRow">
+          <span class="counter"><bdi dir="ltr" id="charCount">0</bdi> / <bdi dir="ltr">5000</bdi> حرف</span>
+          <span class="counter-hint" id="lengthHint" hidden></span>
+        </div>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+
+        <div class="panel-actions">
+          <button type="button" class="btn btn-primary" id="analyzeBtn" disabled>
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-label">تحليل المراجعة</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="clearBtn">مسح</button>
+          <span class="kbd-hint" dir="ltr">Ctrl + Enter</span>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="result-wrap" aria-live="polite">
+        <article class="result" id="result" hidden>
+          <div class="result-head">
+            <div class="badge" id="badge">
+              <svg class="badge-icon" id="badgeIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+              <div>
+                <span class="badge-kicker">الانطباع العام</span>
+                <strong class="badge-text" id="sentimentText">—</strong>
+              </div>
+            </div>
+            <div class="conf">
+              <span class="conf-label">ثقة النموذج</span>
+              <strong class="conf-value"><bdi dir="ltr"><span id="confValue">0</span>%</bdi></strong>
+            </div>
+          </div>
+
+          <div class="meter" aria-hidden="true">
+            <div class="meter-track">
+              <div class="meter-seg meter-pos" id="segPos"></div>
+              <div class="meter-seg meter-neg" id="segNeg"></div>
+            </div>
+            <div class="meter-legend">
+              <span class="lg lg-pos"><i></i>إيجابي <bdi dir="ltr" id="pctPos">0%</bdi></span>
+              <span class="lg lg-neg"><i></i>سلبي <bdi dir="ltr" id="pctNeg">0%</bdi></span>
+            </div>
+          </div>
+
+          <p class="result-explain" id="explain"></p>
+          <ul class="result-notes" id="notes" hidden></ul>
+
+          <div class="result-foot">
+            <p class="disclaimer">النسبة المعروضة هي <b>ثقة النموذج</b> في تصنيفه، وليست ضمانًا لصحته<span id="accSentence"></span>.</p>
+            <button type="button" class="btn btn-ghost" id="againBtn">تحليل مراجعة أخرى</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ About the model ============ -->
+  <section class="about" id="about">
+    <div class="container">
+      <header class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2>عن النموذج</h2>
+        <p>الأرقام هنا مقروءة مباشرةً من ملفات المشروع ونتائج التقييم الفعلية.</p>
+      </header>
+
+      <p class="about-status" id="aboutStatus" hidden></p>
+
+      <div class="about-grid">
+        <article class="card card-wide">
+          <h3>نظرة عامة</h3>
+          <p>نموذج لتصنيف مشاعر مراجعات الكتب العربية إلى <b>إيجابي</b> أو <b>سلبي</b>، دُرِّب على مجموعة
+            <bdi dir="ltr" id="dsName">LABR</bdi>. اعتُبرت التقييمات 1 و2 سلبية، و4 و5 إيجابية، واستُبعد التقييم 3. استُخدمت عيّنة متوازنة من
+            <bdi dir="ltr" id="dsSize">—</bdi> مراجعة، قُسِّمت إلى
+            <bdi dir="ltr" id="splitTrain">—</bdi> للتدريب، و<bdi dir="ltr" id="splitVal">—</bdi> للتحقق، و<bdi dir="ltr" id="splitTest">—</bdi> للاختبار.</p>
+        </article>
+
+        <article class="card card-wide">
+          <h3>بنية النموذج <small>LSTM</small></h3>
+          <ol class="pipeline" id="pipeline"></ol>
+          <p class="muted"><bdi dir="ltr" id="paramCount">—</bdi> معامل. عتبة التصنيف <bdi dir="ltr" id="thresholdVal">0.5</bdi>: إذا بلغ احتمال «إيجابي» العتبة أو تجاوزها صُنِّفت المراجعة إيجابية.</p>
+        </article>
+
+        <article class="card">
+          <h3>المعالجة المسبقة</h3>
+          <ul class="steps">
+            <li>إزالة وسوم HTML والروابط والبريد الإلكتروني.</li>
+            <li>حذف التشكيل والتطويل.</li>
+            <li>توحيد الحروف: (أ، إ، آ) إلى (ا)، و(ى) إلى (ي)، و(ة) إلى (ه).</li>
+            <li>حذف كل ما ليس حرفًا عربيًا: علامات الترقيم والأرقام والرموز والحروف اللاتينية.</li>
+            <li>اختصار الحرف المكرَّر ثلاث مرات فأكثر إلى حرف واحد.</li>
+            <li>إبقاء أدوات النفي (لا، لم، ليس…) بعدم حذف كلمات الوقف.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>الترميز والتدريب</h3>
+          <dl class="facts">
+            <div><dt>المفردات</dt><dd>أعلى <bdi dir="ltr" id="numWords">8000</bdi> كلمة + رمز للكلمات المجهولة</dd></div>
+            <div><dt>طول التسلسل</dt><dd><bdi dir="ltr" id="maxLen">190</bdi> كلمة (حشو واقتطاع من النهاية)</dd></div>
+            <div><dt>المُحسِّن</dt><dd>Adam بمعدّل تعلّم <bdi dir="ltr">0.001</bdi></dd></div>
+            <div><dt>الخسارة</dt><dd>Binary Crossentropy</dd></div>
+            <div><dt>الإيقاف المبكر</dt><dd>على val_loss بصبر <bdi dir="ltr">3</bdi></dd></div>
+            <div><dt>الحلقات</dt><dd>أُجريت <bdi dir="ltr" id="epochsRun">—</bdi>، وأفضلها رقم <bdi dir="ltr" id="bestEpoch">—</bdi></dd></div>
+          </dl>
+        </article>
+
+        <article class="card card-wide card-metrics">
+          <h3>نتائج الاختبار <small id="testSize"></small></h3>
+          <div class="metrics-layout">
+            <div class="stats" id="stats"></div>
+            <figure class="matrix-fig">
+              <div class="matrix" id="matrix" role="table" aria-label="مصفوفة الالتباس"></div>
+              <figcaption>مصفوفة الالتباس — الصفوف: التصنيف الفعلي، الأعمدة: توقّع النموذج</figcaption>
+            </figure>
+          </div>
+          <p class="honest" id="honestNote"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="#logo"/></svg></span>
+      <div>
+        <strong>KETAB <span class="f-ar">| كتاب</span></strong>
+        <p>أداة محلية لتحليل مشاعر مراجعات الكتب العربية.</p>
+      </div>
+    </div>
+    <p class="powered" dir="ltr">Powered by LSTM &amp; TensorFlow</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

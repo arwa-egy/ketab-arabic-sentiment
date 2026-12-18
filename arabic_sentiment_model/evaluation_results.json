@@ -1,0 +1,77 @@
+{
+  "model": "LSTM",
+  "dataset": "LABR (Large-Scale Arabic Book Reviews)",
+  "task": "Binary sentiment classification (0 = Negative, 1 = Positive)",
+  "subset_size": 4347,
+  "split_sizes": {
+    "train": 3042,
+    "validation": 652,
+    "test": 653
+  },
+  "epochs_run": 5,
+  "best_epoch": 2,
+  "threshold": 0.5,
+  "test_metrics": {
+    "loss": 0.5306093692779541,
+    "accuracy": 0.7411944869831547,
+    "precision_positive": 0.7393939393939394,
+    "recall_positive": 0.746177370030581,
+    "f1_positive": 0.7427701674277016,
+    "precision_macro": 0.7412139975607468,
+    "recall_macro": 0.7411868445244929,
+    "f1_macro": 0.741184775547441
+  },
+  "confusion_matrix": {
+    "labels_order": [
+      "Negative",
+      "Positive"
+    ],
+    "matrix": [
+      [
+        240,
+        86
+      ],
+      [
+        83,
+        244
+      ]
+    ],
+    "true_negative": 240,
+    "false_positive": 86,
+    "false_negative": 83,
+    "true_positive": 244
+  },
+  "classification_report": {
+    "Negative": {
+      "precision": 0.7430340557275542,
+      "recall": 0.7361963190184049,
+      "f1-score": 0.7395993836671803,
+      "support": 326.0
+    },
+    "Positive": {
+      "precision": 0.7393939393939394,
+      "recall": 0.746177370030581,
+      "f1-score": 0.7427701674277016,
+      "support": 327.0
+    },
+    "accuracy": 0.7411944869831547,
+    "macro avg": {
+      "precision": 0.7412139975607468,
+      "recall": 0.7411868445244929,
+      "f1-score": 0.741184775547441,
+      "support": 653.0
+    },
+    "weighted avg": {
+      "precision": 0.7412112103353765,
+      "recall": 0.7411944869831547,
+      "f1-score": 0.7411872034063693,
+      "support": 653.0
+    }
+  },
+  "final_training_history": {
+    "loss": 0.04931662604212761,
+    "accuracy": 0.9855358600616455,
+    "val_loss": 0.997325599193573,
+    "val_accuracy": 0.7269938588142395
+  }
+}

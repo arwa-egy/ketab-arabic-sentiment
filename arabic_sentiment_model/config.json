@@ -1,0 +1,31 @@
+{
+  "project": "Arabic Book Review Sentiment Analysis",
+  "model_type": "LSTM",
+  "model_file": "arabic_sentiment_lstm.keras",
+  "tokenizer_file": "tokenizer.pkl",
+  "max_len": 190,
+  "padding": "post",
+  "truncating": "post",
+  "num_words": 8000,
+  "oov_token": "<OOV>",
+  "threshold": 0.5,
+  "labels": {
+    "0": "Negative",
+    "1": "Positive"
+  },
+  "preprocessing_module": "preprocessing",
+  "preprocessing_function": "clean_text",
+  "prediction_function": "predict_sentiment",
+  "response_format": {
+    "sentiment": "Positive | Negative",
+    "confidence": "float 0-1",
+    "original_text": "string"
+  },
+  "seed": 42,
+  "trained_with": {
+    "python": "3.11.9",
+    "tensorflow": "2.15.1",
+    "keras": "2.15.0",
+    "numpy": "1.26.4"
+  }
+}
